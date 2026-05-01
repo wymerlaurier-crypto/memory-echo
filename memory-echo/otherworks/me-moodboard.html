@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memory Echo — Mood Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#1C1814;font-family:'DM Sans',sans-serif;padding:48px 32px;overflow-x:auto;min-width:900px}
+.moodboard{width:1400px;margin:0 auto;background:#F9F5EF;box-shadow:0 28px 100px rgba(0,0,0,.5);border-radius:2px;overflow:hidden}
+/* HEADER */
+.mb-hdr{display:flex;align-items:center;justify-content:space-between;padding:22px 38px;background:#F3EBE0;border-bottom:1px solid #E8DDD3}
+.mb-wordmark{font-family:'Fraunces',serif;font-size:24px;font-weight:300;font-style:italic;color:#1C1814;letter-spacing:-.3px}
+.mb-wordmark span{color:#B8845A}
+.mb-sub{font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#9C8E7E;margin-top:2px}
+.mb-tagline{font-family:'Fraunces',serif;font-size:13px;font-style:italic;color:#8A7A6A;text-align:center;line-height:1.65;max-width:270px}
+.mb-hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.mb-eye{font-size:8px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#B8845A}
+.tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:8.5px;color:#7A6E60;padding:3px 9px;border:1px solid #DDD0C4;border-radius:100px}
+/* GRID */
+.mb-grid{
+  display:grid;
+  grid-template-columns:295px 185px 185px 185px 220px 330px;
+  grid-template-rows:195px 195px 200px 200px;
+  grid-template-areas:
+    "hero pol  qt   qt   warm  notes"
+    "hero cam  calm calm lost  notes"
+    "home tend film still mist  notes"
+    "echo echo typo typo grain notes";
+  gap:2px;background:rgba(28,20,14,.1);padding:2px
+}
+.mb-cell{overflow:hidden;position:relative}
+/* ── HERO ── */
+.cell-hero{grid-area:hero;background:radial-gradient(ellipse at 50% 35%,#241E18,#0C0A08 60%,#080604)}
+.hero-grain{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.025) 1px,transparent 1px);background-size:3.5px 3.5px}
+.hero-glow{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(184,132,90,.15),transparent 65%);animation:hg 4s ease-in-out infinite}
+@keyframes hg{0%,100%{opacity:.7}50%{opacity:.38}}
+.wv-wrap{position:absolute;bottom:76px;left:26px;right:26px;display:flex;align-items:center;justify-content:center;gap:3px;height:50px}
+.wv-b{border-radius:2px;background:rgba(184,132,90,.55)}
+.player-pill{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(36,30,24,.92);border:1px solid #3C342C;border-radius:12px;padding:10px 13px;display:flex;align-items:center;gap:10px}
+.pp-icon{width:26px;height:26px;border-radius:50%;background:rgba(184,132,90,.14);border:1px solid rgba(184,132,90,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pp-track{flex:1;min-width:0}
+.pp-name{font-size:9px;font-weight:500;color:rgba(240,232,220,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.pp-bar{height:2px;background:#3C342C;border-radius:1px}
+.pp-fill{height:100%;width:38%;background:#B8845A;border-radius:1px}
+.hero-badge{position:absolute;top:20px;left:22px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:100px;background:rgba(184,132,90,.12);border:1px solid rgba(184,132,90,.24)}
+.hero-bdot{width:5px;height:5px;border-radius:50%;background:#D4A47A;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+.hero-btxt{font-size:8px;font-weight:500;letter-spacing:.8px;color:#D4A47A}
+.hero-headline{position:absolute;top:52px;left:24px;right:24px;font-family:'Fraunces',serif;font-size:24px;font-weight:300;font-style:italic;color:rgba(240,232,220,.8);line-height:1.28;letter-spacing:-.3px}
+.hero-headline em{color:rgba(212,164,122,.88)}
+/* POLAROIDS */
+.cell-pol{grid-area:pol;background:linear-gradient(145deg,#EDE5D5,#DDD5C2)}
+.pol-stack{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.pol{position:absolute;background:#FEFCF8;padding:7px 7px 22px;box-shadow:0 5px 16px rgba(28,20,14,.2)}
+.pol-img{width:72px;height:64px}
+.p1{transform:rotate(-8deg) translate(-30px,12px)}.p1 .pol-img{background:linear-gradient(145deg,#C4B098,#A49080)}
+.p2{transform:rotate(6deg) translate(18px,-16px);z-index:2}.p2 .pol-img{background:linear-gradient(145deg,#B8A88C,#9A9078)}
+.p3{transform:rotate(-1.5deg) translate(-8px,-5px);z-index:3}.p3 .pol-img{background:linear-gradient(155deg,#D4C4A8,#B4A490)}
+.pol-lbl{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.5px;color:rgba(60,45,30,.28);font-family:'Fraunces',serif;font-style:italic}
+/* QUOTE */
+.cell-qt{grid-area:qt;background:#FAF6F0;display:flex;align-items:center;justify-content:center;padding:30px}
+.qt-orn{color:#B8845A;font-size:18px;margin-bottom:12px;opacity:.5;text-align:center}
+.qt-text{font-family:'Fraunces',serif;font-size:20px;font-style:italic;font-weight:300;color:#2A1E14;line-height:1.65;text-align:center;letter-spacing:-.2px}
+.qt-src{margin-top:14px;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(42,30,20,.22);text-align:center}
+/* WARM */
+.cell-warm{grid-area:warm;background:linear-gradient(155deg,#E8C890,#D4A86A 40%,#C09050 70%,#B07840);position:relative}
+.warm-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,220,.22),transparent 60%)}
+/* CAMERA */
+.cell-cam{grid-area:cam;background:linear-gradient(155deg,#EBE3D3,#DDD5C5);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+.cam-body{width:80px;height:56px;background:linear-gradient(180deg,#3A3028,#2A2018);border-radius:6px;position:relative;flex-shrink:0}
+.cam-lr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#4A4038;border:2px solid #504840}
+.cam-lens{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#1A2030,#0A1020)}
+.cam-fl{position:absolute;top:6px;left:8px;width:14px;height:10px;background:#6A6050;border-radius:2px}
+.cam-btn{position:absolute;top:-5px;right:14px;width:12px;height:8px;background:#4A3828;border-radius:2px}
+/* CALM */
+.cell-calm{grid-area:calm;background:linear-gradient(175deg,#A4C0CC,#7AAABA 40%,#5A90A2 70%,#4A7E90);position:relative;overflow:hidden}
+.calm-rip{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:200px;height:80px;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+.calm-rip2{position:absolute;bottom:-35px;left:50%;transform:translateX(-50%);width:280px;height:120px;border-radius:50%;border:1px solid rgba(255,255,255,.06)}
+.calm-hz{position:absolute;top:55%;left:0;right:0;height:1px;background:rgba(255,255,255,.14)}
+/* LOST */
+.cell-lost{grid-area:lost;background:linear-gradient(160deg,#C0B4D0,#A898C0 40%,#907898 70%,#786080);position:relative}
+.lost-vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(40,25,45,.3) 100%)}
+/* HOME SCREEN */
+.cell-home{grid-area:home;background:#F3EBE0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px}
+.hg-el{font-family:'Fraunces',serif;font-size:16px;font-weight:300;font-style:italic;color:#1C1814;line-height:1.35;margin-bottom:10px}
+.hg-el em{color:#B8845A}
+.hc-mini{background:linear-gradient(135deg,#1C1814,#241E18);border-radius:12px;padding:11px;margin-bottom:8px;width:100%}
+.hcm-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:100px;background:rgba(184,132,90,.14);border:1px solid rgba(184,132,90,.24);margin-bottom:6px}
+.hcm-bdot{width:4px;height:4px;border-radius:50%;background:#D4A47A;animation:blink 2s ease-in-out infinite .4s}
+.hcm-btxt{font-size:7px;font-weight:500;color:#D4A47A;letter-spacing:.7px}
+.hcm-title{font-family:'Fraunces',serif;font-size:13px;font-style:italic;font-weight:300;color:rgba(240,232,220,.84);line-height:1.28}
+.hcm-title em{color:rgba(212,164,122,.88)}
+.eco-row{display:flex;gap:6px}
+.eco-c{background:#FFF;border:1px solid #E8DDD3;border-radius:9px;overflow:hidden;width:72px}
+.eco-ph{width:100%;height:40px}
+.eco-bd{padding:5px 6px}
+.eco-tx{font-family:'Fraunces',serif;font-size:8px;font-style:italic;color:#504840;line-height:1.3}
+.eco-tg{display:inline-block;margin-top:2px;height:14px;line-height:14px;padding:0 5px;border-radius:100px;font-size:6.5px;font-weight:500}
+/* TENDER */
+.cell-tend{grid-area:tend;background:linear-gradient(165deg,#B8D0B8,#9ABC9A 40%,#7A9E7A 65%,#608060);position:relative}
+/* FILM */
+.cell-film{grid-area:film;background:linear-gradient(180deg,#2A1E14,#1C140E 60%,#100C08);position:relative;overflow:hidden}
+.film-strip{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:72px;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:space-around;padding:0 10px}
+.fh{width:8px;height:7px;background:rgba(255,255,255,.45);border-radius:1px}
+.film-inner{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:52px;background:linear-gradient(90deg,rgba(140,100,60,.15),rgba(184,132,90,.18),rgba(140,100,60,.15));margin:10px 0}
+/* STILL LIFE */
+.cell-still{grid-area:still;background:linear-gradient(145deg,#F0E8D8,#E4DCC8);display:flex;align-items:center;justify-content:center;position:relative}
+.still-mg{position:absolute;top:-30px;left:-30px;width:180px;height:180px;background:radial-gradient(ellipse,rgba(255,240,180,.32),transparent 65%)}
+.still-objs{display:flex;align-items:flex-end;gap:14px;position:relative;z-index:1}
+.s-glass{width:26px;height:56px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(200,188,168,.2));border:1.5px solid rgba(180,165,140,.2);border-radius:2px 2px 4px 4px;position:relative}
+.s-glass::after{content:'';position:absolute;bottom:0;left:0;right:0;height:35%;background:rgba(130,175,200,.18);border-radius:0 0 3px 3px}
+.s-bks{display:flex;flex-direction:column;gap:2px}
+.s-bk{height:13px;border-radius:2px}
+.s-bk:nth-child(1){width:58px;background:#D4C8B0}.s-bk:nth-child(2){width:52px;background:#C8BCAA}.s-bk:nth-child(3){width:64px;background:#BCAC98}
+/* MIST */
+.cell-mist{grid-area:mist;background:linear-gradient(180deg,#D0CCCA,#B8B4B2 45%,#A8A4A2 70%,#989490);position:relative;overflow:hidden}
+.mist1{position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(to bottom,rgba(255,255,255,.28),transparent)}
+.mist2{position:absolute;top:35%;left:0;right:0;height:25%;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.1),transparent)}
+.mist-tree{position:absolute;bottom:40px;left:40px;width:2px;height:60px;background:rgba(50,40,35,.22)}
+.mist-tree::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:40px;background:radial-gradient(ellipse,rgba(80,70,55,.18),transparent 70%);border-radius:50%}
+.mist-water{position:absolute;bottom:0;left:0;right:0;height:38px;background:linear-gradient(0deg,rgba(160,155,152,.5),rgba(180,175,172,.28))}
+/* ECHO CARD */
+.cell-echo{grid-area:echo;background:#F3EBE0;display:flex;align-items:center;justify-content:flex-end;padding:22px 34px;position:relative}
+.echo-mg{position:absolute;top:-40px;left:-40px;width:220px;height:220px;background:radial-gradient(ellipse,rgba(184,132,90,.08),transparent 65%)}
+.echo-behind{position:absolute;bottom:26px;left:26px;background:#FFF;border:1px solid #E8DDD3;border-radius:14px;overflow:hidden;width:140px;opacity:.55;z-index:0}
+.eb-ph{width:100%;height:60px;background:linear-gradient(145deg,#8AAAB8,#5A7888)}
+.eb-bd{padding:7px 9px;font-family:'Fraunces',serif;font-size:9px;font-style:italic;color:#8A7A6A;line-height:1.3}
+.echo-card{background:#FFF;border:1px solid #E8DDD3;border-radius:18px;overflow:hidden;width:220px;box-shadow:0 8px 28px rgba(28,20,14,.12);position:relative;z-index:1}
+.ec-ph{width:100%;height:102px;position:relative}
+.ec-ov{position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(12,10,8,.65) 100%)}
+.ec-mood{position:absolute;bottom:10px;left:12px;display:flex;align-items:center;gap:5px}
+.ec-dot{width:7px;height:7px;border-radius:50%}
+.ec-ml{font-size:9px;font-weight:500;color:#D4A47A;letter-spacing:.5px}
+.ec-body{padding:11px 12px}
+.ec-date{font-size:10px;color:#9C8E7E;margin-bottom:4px}
+.ec-text{font-family:'Fraunces',serif;font-size:13px;font-style:italic;font-weight:300;color:#2A1E14;line-height:1.42;margin-bottom:8px}
+.ec-tags{display:flex;gap:5px}
+.ec-tag{height:20px;padding:0 8px;border-radius:100px;border:1px solid #E8DDD3;background:#F9F5EF;font-size:10px;color:#9C8E7E;display:flex;align-items:center}
+/* TYPOGRAPHY */
+.cell-typo{grid-area:typo;background:#F0EAE0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:22px 32px}
+.typo-ln{font-family:'Fraunces',serif;font-size:28px;font-weight:300;font-style:italic;color:#2A1E14;letter-spacing:-.3px;padding:9px 0;border-bottom:1px solid rgba(42,30,20,.1);width:100%}
+.typo-ln:last-child{border-bottom:none}
+.typo-ln.dim{color:#C0B0A0}
+/* GRAIN */
+.cell-grain{grid-area:grain;background:linear-gradient(165deg,#1C1814,#241E18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative}
+.grain-ov{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.025) 1px,transparent 1px);background-size:3px 3px}
+.grain-icon{font-family:'Fraunces',serif;font-size:24px;font-style:italic;color:rgba(212,164,122,.32)}
+.grain-text{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(184,132,90,.28);text-align:center;line-height:1.8}
+.grain-thread{width:1px;height:40px;background:linear-gradient(to bottom,transparent,rgba(184,132,90,.2),transparent)}
+/* NOTES */
+.cell-notes{grid-area:notes;background:#0C0A08;padding:28px 26px;display:flex;flex-direction:column}
+.n-eye{font-size:8px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#B8845A;margin-bottom:20px}
+.n-st{font-size:7.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(240,232,220,.24);margin-bottom:10px}
+.pal-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sw-c{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+.sw-l{font-size:6px;color:rgba(240,232,220,.28);letter-spacing:.4px}
+.mood-pal{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.mood-row{display:flex;align-items:center;gap:9px}
+.mood-swatch{width:22px;height:22px;border-radius:5px}
+.mood-name{font-size:10px;color:rgba(240,232,220,.48);font-family:'Fraunces',serif;font-style:italic}
+.n-div{height:1px;background:rgba(255,255,255,.05);margin-bottom:18px}
+.dn{display:flex;align-items:flex-start;gap:9px;margin-bottom:10px}
+.dn-dot{width:4px;height:4px;border-radius:50%;background:#B8845A;flex-shrink:0;margin-top:5.5px}
+.dn-text{font-size:11px;color:rgba(240,232,220,.45);line-height:1.5}
+.n-logo{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.05)}
+.nl-wm{font-family:'Fraunces',serif;font-size:22px;font-weight:300;font-style:italic;color:rgba(240,232,220,.8);letter-spacing:-.2px}
+.nl-wm span{color:#B8845A}
+.nl-sub{font-size:8px;color:rgba(240,232,220,.24);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+/* mood captions */
+.mood-cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:'Fraunces',serif;font-size:10px;font-style:italic}
+.mtag{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:5px}
+.mtag-dot{width:7px;height:7px;border-radius:50%}
+.mtag-lbl{font-size:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="moodboard">
+
+  <div class="mb-hdr">
+    <div>
+      <div class="mb-wordmark">memory <span>echo</span></div>
+      <div class="mb-sub">Reflective AI Memory Experience</div>
+    </div>
+    <div class="mb-tagline">describe a feeling.<br>find a memory.</div>
+    <div class="mb-hdr-right">
+      <div class="mb-eye">Early Exploration · Mood Board</div>
+      <div class="tags">
+        <span class="tag">AI Photo Surfacing</span><span class="tag">Emotional Recall</span>
+        <span class="tag">Reflective Dialogue</span><span class="tag">Memory Capsule</span>
+        <span class="tag">warm</span><span class="tag">calm</span><span class="tag">lost</span><span class="tag">tender</span>
+        <span class="tag">Voice Input</span><span class="tag">Ambient Sound</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-grid">
+
+    <!-- HERO — dark Flow immersive -->
+    <div class="mb-cell cell-hero">
+      <div class="hero-grain"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-badge"><div class="hero-bdot"></div><span class="hero-btxt">● Flow</span></div>
+      <div class="hero-headline">begin a<br><em>Memory Echo</em></div>
+      <div class="wv-wrap">
+        <div class="wv-b" style="height:11px"></div><div class="wv-b" style="height:22px"></div>
+        <div class="wv-b" style="height:34px"></div><div class="wv-b" style="height:44px"></div>
+        <div class="wv-b" style="height:36px"></div><div class="wv-b" style="height:24px"></div>
+        <div class="wv-b" style="height:46px"></div><div class="wv-b" style="height:38px"></div>
+        <div class="wv-b" style="height:20px"></div><div class="wv-b" style="height:30px"></div>
+        <div class="wv-b" style="height:40px"></div><div class="wv-b" style="height:28px"></div>
+        <div class="wv-b" style="height:18px;opacity:.4"></div><div class="wv-b" style="height:12px;opacity:.25"></div>
+      </div>
+      <div class="player-pill">
+        <div class="pp-icon"><svg width="10" height="11" viewBox="0 0 12 14" fill="rgba(184,132,90,.75)"><path d="M1 1l10 6-10 6V1z"/></svg></div>
+        <div class="pp-track"><div class="pp-name">♪ Forgotten Shore</div><div class="pp-bar"><div class="pp-fill"></div></div></div>
+      </div>
+    </div>
+
+    <!-- POLAROIDS -->
+    <div class="mb-cell cell-pol">
+      <div class="pol-stack">
+        <div class="pol p1"><div class="pol-img"></div><div class="pol-lbl">1994</div></div>
+        <div class="pol p2"><div class="pol-img"></div><div class="pol-lbl">summer</div></div>
+        <div class="pol p3"><div class="pol-img"></div><div class="pol-lbl">her voice</div></div>
+      </div>
+    </div>
+
+    <!-- QUOTE -->
+    <div class="mb-cell cell-qt">
+      <div>
+        <div class="qt-orn">✦</div>
+        <div class="qt-text">not what happened.<br>but how it <em style="color:#B8845A">felt.</em></div>
+        <div class="qt-src">Memory Echo · Design Principle</div>
+      </div>
+    </div>
+
+    <!-- WARM MOOD -->
+    <div class="mb-cell cell-warm">
+      <div class="warm-glow"></div>
+      <div class="mtag"><div class="mtag-dot" style="background:rgba(255,220,160,.6)"></div><span class="mtag-lbl" style="color:rgba(60,35,10,.42);font-family:'DM Sans',sans-serif">warm</span></div>
+      <div class="mood-cap" style="color:rgba(60,35,10,.38)">amber · afternoon · golden</div>
+    </div>
+
+    <!-- CAMERA / ANALOG -->
+    <div class="mb-cell cell-cam">
+      <div class="cam-body">
+        <div class="cam-fl"></div><div class="cam-btn"></div>
+        <div class="cam-lr"><div class="cam-lens"></div></div>
+      </div>
+      <div style="font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(80,60,40,.3)">captured · kept · felt</div>
+    </div>
+
+    <!-- CALM MOOD -->
+    <div class="mb-cell cell-calm">
+      <div class="calm-rip"></div><div class="calm-rip2"></div><div class="calm-hz"></div>
+      <div class="mtag"><div class="mtag-dot" style="background:rgba(255,255,255,.5)"></div><span class="mtag-lbl" style="color:rgba(255,255,255,.4);font-family:'DM Sans',sans-serif">calm</span></div>
+      <div class="mood-cap" style="color:rgba(255,255,255,.28)">still · open · held</div>
+    </div>
+
+    <!-- LOST MOOD -->
+    <div class="mb-cell cell-lost">
+      <div class="lost-vig"></div>
+      <div class="mtag"><div class="mtag-dot" style="background:rgba(255,255,255,.4)"></div><span class="mtag-lbl" style="color:rgba(255,255,255,.38);font-family:'DM Sans',sans-serif">lost</span></div>
+      <div class="mood-cap" style="color:rgba(255,255,255,.26)">searching · soft · far</div>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div class="mb-cell cell-home">
+      <div class="hg-el">Good <em>afternoon</em></div>
+      <div class="hc-mini">
+        <div class="hcm-badge"><div class="hcm-bdot"></div><span class="hcm-btxt">ready</span></div>
+        <div class="hcm-title">Begin a<br><em>Memory Echo</em></div>
+      </div>
+      <div class="eco-row">
+        <div class="eco-c"><div class="eco-ph" style="background:linear-gradient(145deg,#C4B098,#A49080)"></div><div class="eco-bd"><div class="eco-tx">a sunday in winter</div><div class="eco-tg" style="background:rgba(212,164,122,.1);border:1px solid rgba(212,164,122,.3);color:#8A5C28">warm</div></div></div>
+        <div class="eco-c"><div class="eco-ph" style="background:linear-gradient(145deg,#8AAAB8,#5A8898)"></div><div class="eco-bd"><div class="eco-tx">the ferry at dawn</div><div class="eco-tg" style="background:rgba(138,171,184,.1);border:1px solid rgba(138,171,184,.3);color:#3A6880">calm</div></div></div>
+      </div>
+    </div>
+
+    <!-- TENDER MOOD -->
+    <div class="mb-cell cell-tend">
+      <div class="mtag"><div class="mtag-dot" style="background:rgba(255,255,255,.45)"></div><span class="mtag-lbl" style="color:rgba(255,255,255,.38);font-family:'DM Sans',sans-serif">tender</span></div>
+      <div class="mood-cap" style="color:rgba(255,255,255,.26)">gentle · present · near</div>
+    </div>
+
+    <!-- FILM STRIP -->
+    <div class="mb-cell cell-film">
+      <div class="film-strip"><div class="fh"></div><div class="fh"></div><div class="fh"></div><div class="fh"></div><div class="fh"></div><div class="fh"></div><div class="fh"></div></div>
+      <div class="film-inner"></div>
+      <div style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:'Fraunces',serif;font-size:9px;font-style:italic;color:rgba(212,164,122,.38)">analog · feeling · echo</div>
+    </div>
+
+    <!-- STILL LIFE -->
+    <div class="mb-cell cell-still">
+      <div class="still-mg"></div>
+      <div class="still-objs"><div class="s-glass"></div><div class="s-bks"><div class="s-bk"></div><div class="s-bk"></div><div class="s-bk"></div></div></div>
+      <div style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:'Fraunces',serif;font-size:9px;font-style:italic;color:rgba(80,60,40,.26)">the objects we carry</div>
+    </div>
+
+    <!-- MIST -->
+    <div class="mb-cell cell-mist">
+      <div class="mist1"></div><div class="mist2"></div><div class="mist-tree"></div><div class="mist-water"></div>
+      <div style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22)">stillness · distance</div>
+    </div>
+
+    <!-- ECHO CARD MOCKUP -->
+    <div class="mb-cell cell-echo">
+      <div class="echo-mg"></div>
+      <div class="echo-behind"><div class="eb-ph"></div><div class="eb-bd">the ferry at dawn</div></div>
+      <div class="echo-card">
+        <div class="ec-ph" style="background:linear-gradient(145deg,#C4A888,#A08060)">
+          <div class="ec-ov"></div>
+          <div class="ec-mood"><div class="ec-dot" style="background:#D4A47A"></div><span class="ec-ml">warm</span></div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-date">Apr 16 · 3:42 PM</div>
+          <div class="ec-text">a sunday in winter — the light through the window, the sound of her laugh</div>
+          <div class="ec-tags"><div class="ec-tag">AI photo surfacing</div><div class="ec-tag">voice</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPOGRAPHY -->
+    <div class="mb-cell cell-typo">
+      <div class="typo-ln">echoes</div>
+      <div class="typo-ln">moments</div>
+      <div class="typo-ln dim">feelings</div>
+    </div>
+
+    <!-- GRAIN -->
+    <div class="mb-cell cell-grain">
+      <div class="grain-ov"></div>
+      <div class="grain-thread"></div>
+      <div class="grain-icon">✦</div>
+      <div class="grain-text">every feeling<br>holds a memory</div>
+      <div class="grain-thread"></div>
+    </div>
+
+    <!-- DESIGN NOTES -->
+    <div class="mb-cell cell-notes">
+      <div class="n-eye">Memory Echo · Design System</div>
+      <div class="n-st">Color Palette</div>
+      <div class="pal-row">
+        <div class="sw"><div class="sw-c" style="background:#F9F5EF;border-color:rgba(255,255,255,.15)"></div><div class="sw-l">#F9F5EF</div></div>
+        <div class="sw"><div class="sw-c" style="background:#EDE3D5"></div><div class="sw-l">#EDE3D5</div></div>
+        <div class="sw"><div class="sw-c" style="background:#B8845A"></div><div class="sw-l">#B8845A</div></div>
+        <div class="sw"><div class="sw-c" style="background:#D4A47A"></div><div class="sw-l">#D4A47A</div></div>
+        <div class="sw"><div class="sw-c" style="background:#1C1814"></div><div class="sw-l">#1C1814</div></div>
+        <div class="sw"><div class="sw-c" style="background:#0C0A08"></div><div class="sw-l">#0C0A08</div></div>
+      </div>
+      <div class="n-div"></div>
+      <div class="n-st">Mood Palette</div>
+      <div class="mood-pal">
+        <div class="mood-row"><div class="mood-swatch" style="background:rgba(212,164,122,.65)"></div><div class="mood-name">warm</div></div>
+        <div class="mood-row"><div class="mood-swatch" style="background:rgba(138,171,184,.65)"></div><div class="mood-name">calm</div></div>
+        <div class="mood-row"><div class="mood-swatch" style="background:rgba(168,152,192,.65)"></div><div class="mood-name">lost</div></div>
+        <div class="mood-row"><div class="mood-swatch" style="background:rgba(142,184,154,.65)"></div><div class="mood-name">tender</div></div>
+      </div>
+      <div class="n-div"></div>
+      <div class="dn"><div class="dn-dot"></div><div class="dn-text">Fraunces italic light for emotional content</div></div>
+      <div class="dn"><div class="dn-dot"></div><div class="dn-text">DM Sans for UI labels and navigation</div></div>
+      <div class="dn"><div class="dn-dot"></div><div class="dn-text">Warm light (home) vs deep dark (flow)</div></div>
+      <div class="dn"><div class="dn-dot"></div><div class="dn-text">Photography as the emotional anchor</div></div>
+      <div class="dn"><div class="dn-dot"></div><div class="dn-text">Feeling-first, not fact-first recall</div></div>
+      <div class="n-logo">
+        <div class="nl-wm">memory <span>echo</span></div>
+        <div class="nl-sub">Reflective AI Memory Experience</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

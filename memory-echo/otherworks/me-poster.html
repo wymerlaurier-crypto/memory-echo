@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memory Echo — Final Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0C0A08;font-family:'DM Sans',sans-serif;padding:60px 32px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+
+.poster{
+  width:900px;
+  background:linear-gradient(162deg,#0C0A08 0%,#140E0A 30%,#1A120C 55%,#0C0A08 100%);
+  position:relative;overflow:hidden;
+  box-shadow:0 32px 110px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04);
+  border-radius:4px;
+}
+/* Film grain */
+.grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+/* Warm glow blobs */
+.glow1{position:absolute;top:-100px;left:-100px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(184,132,90,.07) 0%,transparent 65%);pointer-events:none}
+.glow2{position:absolute;bottom:60px;right:-80px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(184,132,90,.05) 0%,transparent 65%);pointer-events:none}
+.glow3{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:700px;height:300px;background:radial-gradient(ellipse,rgba(212,164,122,.025),transparent 70%);pointer-events:none}
+
+.inner{position:relative;z-index:1;padding:56px 68px}
+
+/* TOP BAR */
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:72px}
+.wordmark{font-family:'Fraunces',serif;font-size:28px;font-weight:300;font-style:italic;color:rgba(240,232,220,.88);letter-spacing:-.4px}
+.wordmark span{color:#B8845A}
+.top-right{text-align:right}
+.top-eye{font-size:8.5px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:rgba(240,232,220,.26)}
+.top-sub{font-size:9.5px;color:rgba(240,232,220,.16);margin-top:4px;letter-spacing:.5px;font-family:'Fraunces',serif;font-style:italic}
+
+/* HERO */
+.hero{display:flex;align-items:flex-start;gap:30px;margin-bottom:64px}
+.hero-text{flex:0 0 345px;padding-top:8px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:100px;border:1px solid rgba(184,132,90,.3);background:rgba(184,132,90,.06);margin-bottom:26px}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:#B8845A;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+.tag-text{font-size:8.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:rgba(184,132,90,.8)}
+.headline{font-family:'Fraunces',serif;font-size:46px;font-weight:300;font-style:italic;color:rgba(240,232,220,.9);line-height:1.16;letter-spacing:-.8px;margin-bottom:22px}
+.headline em{color:rgba(212,164,122,.85)}
+.desc{font-size:13px;line-height:1.72;color:rgba(240,232,220,.36);font-weight:300;margin-bottom:36px;max-width:320px}
+.cta-row{display:flex;align-items:center;gap:18px}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:100px;background:#B8845A;font-size:13px;font-weight:600;color:#fff;letter-spacing:.3px;box-shadow:0 6px 28px rgba(184,132,90,.28)}
+.cta-arrow{font-size:15px}
+.cta-link{font-size:12px;color:rgba(240,232,220,.28);border-bottom:1px solid rgba(240,232,220,.12);padding-bottom:1px}
+
+/* PHONES */
+.phones{flex:1;position:relative;height:490px}
+.phone{position:absolute;border-radius:38px;overflow:hidden;border:2px solid rgba(255,255,255,.07);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03)}
+
+/* Phone 1 — dark Flow (front, right) */
+.ph1{width:198px;background:linear-gradient(175deg,#1C160E,#0C0A08);top:0;right:10px;transform:rotate(4deg);z-index:2}
+/* Phone 2 — warm Home (behind, left) */
+.ph2{width:198px;background:linear-gradient(175deg,#FAF6EE,#F0E8DC);top:58px;left:10px;transform:rotate(-5deg);z-index:1}
+
+.ph-di{width:76px;height:24px;border-radius:12px;margin:12px auto 0}
+.ph-scr{padding:14px 13px}
+
+/* Phone 1 — Flow/dark screen */
+.ph1 .ph-di{background:#060404}
+.ph1-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ph1-title{font-family:'Fraunces',serif;font-size:11px;font-style:italic;font-weight:300;color:rgba(240,232,220,.6);letter-spacing:.2px}
+.ph1-time{font-size:8px;color:rgba(240,232,220,.25)}
+/* waveform */
+.waveform{display:flex;align-items:center;gap:2px;height:36px;margin-bottom:14px}
+.wb{width:3px;border-radius:2px;background:rgba(184,132,90,.6)}
+/* chat bubbles */
+.bub{border-radius:12px 12px 12px 3px;padding:8px 11px;margin-bottom:8px;max-width:90%}
+.bub-ai{background:rgba(36,30,24,.95);border:1px solid #3C342C;color:rgba(240,232,220,.72);font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:9px;line-height:1.55}
+.bub-user{background:rgba(184,132,90,.14);border:1px solid rgba(184,132,90,.26);color:rgba(240,232,220,.62);font-size:9px;line-height:1.55;margin-left:auto;border-radius:12px 12px 3px 12px}
+/* mini player */
+.mini-player{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 10px;background:rgba(36,30,24,.9);border:1px solid #3C342C;border-radius:10px}
+.mp-icon{width:22px;height:22px;border-radius:50%;background:rgba(184,132,90,.14);border:1px solid rgba(184,132,90,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mp-track{flex:1;min-width:0}
+.mp-name{font-size:8px;color:rgba(240,232,220,.45);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-bar{height:2px;background:#3C342C;border-radius:1px}
+.mp-fill{height:100%;width:35%;background:#B8845A;border-radius:1px}
+
+/* Phone 2 — Home/light screen */
+.ph2 .ph-di{background:#E8DDD3}
+.ph2-status{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ph2-label{font-size:7.5px;font-weight:500;letter-spacing:2px;text-transform:lowercase;color:#9C8E7E}
+.ph2-time{font-size:9px;font-weight:600;color:#1C1814}
+.ph2-greeting{font-family:'Fraunces',serif;font-size:15px;font-style:italic;font-weight:300;color:#1C1814;line-height:1.3;margin-bottom:10px}
+.ph2-greeting em{color:#B8845A}
+/* hero card mini */
+.hc-mini{background:linear-gradient(135deg,#1C1814,#241E18);border-radius:12px;padding:11px;margin-bottom:10px}
+.hcm-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:100px;background:rgba(184,132,90,.14);border:1px solid rgba(184,132,90,.26);margin-bottom:7px}
+.hcm-bdot{width:4px;height:4px;border-radius:50%;background:#D4A47A;animation:blink 2s ease-in-out infinite}
+.hcm-btxt{font-size:7px;font-weight:500;color:#D4A47A;letter-spacing:.6px}
+.hcm-title{font-family:'Fraunces',serif;font-size:13px;font-style:italic;font-weight:300;color:rgba(240,232,220,.84);line-height:1.28}
+.hcm-title em{color:rgba(212,164,122,.88)}
+/* echo cards row */
+.echo-row{display:flex;gap:6px}
+.echo-mini{background:#FFF;border:1px solid #E8DDD3;border-radius:9px;overflow:hidden;width:70px}
+.echo-mini-ph{width:100%;height:40px}
+.echo-mini-bd{padding:5px 6px}
+.echo-mini-tx{font-family:'Fraunces',serif;font-size:8px;font-style:italic;font-weight:300;color:#504840;line-height:1.3}
+.echo-mini-tg{display:inline-block;margin-top:2px;height:14px;line-height:14px;padding:0 5px;border-radius:100px;font-size:6.5px;font-weight:500}
+
+/* FEATURES / HOW IT WORKS */
+.features-eye{font-size:8.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,232,220,.2);text-align:center;margin-bottom:36px}
+.features{display:grid;grid-template-columns:1fr 1fr 1fr;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:18px;overflow:hidden;margin-bottom:52px}
+.feat{padding:28px 24px;position:relative}
+.feat::after{content:'';position:absolute;top:28px;right:0;bottom:28px;width:1px;background:rgba(255,255,255,.04)}
+.feat:last-child::after{display:none}
+.feat-n{font-size:7.5px;font-weight:600;letter-spacing:1.5px;color:#B8845A;margin-bottom:12px}
+.feat-ico{font-size:22px;margin-bottom:10px;display:block}
+.feat-title{font-family:'Fraunces',serif;font-size:19px;font-style:italic;font-weight:300;color:rgba(240,232,220,.86);margin-bottom:10px;letter-spacing:-.2px}
+.feat-desc{font-size:12px;line-height:1.68;color:rgba(240,232,220,.34);font-weight:300}
+
+/* MOOD STRIP */
+.mood-strip{display:flex;gap:1px;border-radius:14px;overflow:hidden;margin-bottom:52px}
+.mood-tile{flex:1;padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.mt-warm{background:linear-gradient(160deg,rgba(212,164,122,.18),rgba(184,132,90,.1));border:1px solid rgba(212,164,122,.15)}
+.mt-calm{background:linear-gradient(160deg,rgba(138,171,184,.15),rgba(100,145,160,.08));border:1px solid rgba(138,171,184,.12)}
+.mt-lost{background:linear-gradient(160deg,rgba(168,152,192,.15),rgba(140,120,170,.08));border:1px solid rgba(168,152,192,.12)}
+.mt-tend{background:linear-gradient(160deg,rgba(142,184,154,.15),rgba(110,155,120,.08));border:1px solid rgba(142,184,154,.12)}
+.mt-dot{width:10px;height:10px;border-radius:50%}
+.mt-name{font-family:'Fraunces',serif;font-size:15px;font-style:italic;font-weight:300;color:rgba(240,232,220,.75);letter-spacing:-.1px}
+.mt-desc{font-size:11px;line-height:1.6;color:rgba(240,232,220,.3);font-weight:300}
+
+/* BOTTOM BAR */
+.bottom{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid rgba(255,255,255,.05)}
+.btm-pal{display:flex;align-items:center;gap:8px}
+.bsw{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+.btm-lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(240,232,220,.2);margin-left:5px}
+.btm-right{text-align:right}
+.btm-wm{font-family:'Fraunces',serif;font-size:17px;font-weight:300;font-style:italic;color:rgba(240,232,220,.3);letter-spacing:-.2px}
+.btm-wm span{color:rgba(184,132,90,.55)}
+.btm-ver{font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(240,232,220,.14);margin-top:3px}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="grain"></div>
+  <div class="glow1"></div><div class="glow2"></div><div class="glow3"></div>
+
+  <div class="inner">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="wordmark">memory <span>echo</span></div>
+      <div class="top-right">
+        <div class="top-eye">Reflective AI Memory App</div>
+        <div class="top-sub">a feeling is enough to begin</div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-text">
+        <div class="hero-tag">
+          <div class="tag-dot"></div>
+          <span class="tag-text">Introducing Memory Echo</span>
+        </div>
+        <div class="headline">describe a feeling.<br>find <em>a memory.</em></div>
+        <div class="desc">Memory Echo reconnects you with emotionally meaningful memories — not through precise recall, but through feeling. Describe warmth, stillness, lostness, or tenderness. Let the echo find you.</div>
+        <div class="cta-row">
+          <div class="cta-btn">Begin a Flow <span class="cta-arrow">→</span></div>
+          <a class="cta-link">Learn more</a>
+        </div>
+      </div>
+
+      <!-- PHONES -->
+      <div class="phones">
+
+        <!-- Phone 2 — Home screen (warm, behind) -->
+        <div class="phone ph2">
+          <div class="ph-di"></div>
+          <div class="ph-scr">
+            <div class="ph2-status">
+              <span class="ph2-label">memory echo</span>
+              <span class="ph2-time">3:42</span>
+            </div>
+            <div class="ph2-greeting">Good <em>afternoon</em></div>
+            <div class="hc-mini">
+              <div class="hcm-badge"><div class="hcm-bdot"></div><span class="hcm-btxt">ready when you are</span></div>
+              <div class="hcm-title">Begin a<br><em>Memory Echo</em></div>
+            </div>
+            <div class="echo-row">
+              <div class="echo-mini">
+                <div class="echo-mini-ph" style="background:linear-gradient(145deg,#C4B098,#A49080)"></div>
+                <div class="echo-mini-bd">
+                  <div class="echo-mini-tx">a sunday in winter</div>
+                  <div class="echo-mini-tg" style="background:rgba(212,164,122,.1);border:1px solid rgba(212,164,122,.3);color:#8A5C28">warm</div>
+                </div>
+              </div>
+              <div class="echo-mini">
+                <div class="echo-mini-ph" style="background:linear-gradient(145deg,#8AAAB8,#5A8898)"></div>
+                <div class="echo-mini-bd">
+                  <div class="echo-mini-tx">ferry at dawn</div>
+                  <div class="echo-mini-tg" style="background:rgba(138,171,184,.1);border:1px solid rgba(138,171,184,.3);color:#3A6880">calm</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone 1 — Flow screen (dark, front) -->
+        <div class="phone ph1">
+          <div class="ph-di"></div>
+          <div class="ph-scr">
+            <div class="ph1-hdr">
+              <span class="ph1-title">Memory Flow</span>
+              <span class="ph1-time">● Recording</span>
+            </div>
+            <div class="waveform">
+              <div class="wb" style="height:11px"></div><div class="wb" style="height:20px"></div>
+              <div class="wb" style="height:30px"></div><div class="wb" style="height:36px"></div>
+              <div class="wb" style="height:28px"></div><div class="wb" style="height:22px"></div>
+              <div class="wb" style="height:36px"></div><div class="wb" style="height:30px"></div>
+              <div class="wb" style="height:18px"></div><div class="wb" style="height:26px"></div>
+              <div class="wb" style="height:32px;opacity:.4"></div>
+              <div class="wb" style="height:20px;opacity:.26"></div>
+              <div class="wb" style="height:14px;opacity:.18"></div>
+            </div>
+            <div class="bub bub-ai">Close your eyes. What does this memory feel like?</div>
+            <div class="bub bub-user">Warm. Like late afternoon light in a kitchen.</div>
+            <div class="bub bub-ai">I've found a photograph that holds that feeling.</div>
+            <div class="mini-player">
+              <div class="mp-icon"><svg width="9" height="10" viewBox="0 0 12 14" fill="rgba(184,132,90,.75)"><path d="M1 1l10 6-10 6V1z"/></svg></div>
+              <div class="mp-track"><div class="mp-name">♪ Forgotten Shore</div><div class="mp-bar"><div class="mp-fill"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- .phones -->
+    </div><!-- .hero -->
+
+    <!-- MOOD TYPES -->
+    <div class="features-eye">Four Ways to Feel</div>
+    <div class="mood-strip">
+      <div class="mood-tile mt-warm">
+        <div class="mt-dot" style="background:rgba(212,164,122,.7)"></div>
+        <div class="mt-name">warm</div>
+        <div class="mt-desc">Amber and afternoon. The light that stays with you.</div>
+      </div>
+      <div class="mood-tile mt-calm">
+        <div class="mt-dot" style="background:rgba(138,171,184,.7)"></div>
+        <div class="mt-name">calm</div>
+        <div class="mt-desc">Still water. Open space. A breath taken slowly.</div>
+      </div>
+      <div class="mood-tile mt-lost">
+        <div class="mt-dot" style="background:rgba(168,152,192,.7)"></div>
+        <div class="mt-name">lost</div>
+        <div class="mt-desc">Searching for something you can almost name.</div>
+      </div>
+      <div class="mood-tile mt-tend">
+        <div class="mt-dot" style="background:rgba(142,184,154,.7)"></div>
+        <div class="mt-name">tender</div>
+        <div class="mt-desc">Gentle. Present. The ache of something beloved.</div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="features-eye">How It Works</div>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-n">STEP 01</div>
+        <span class="feat-ico">🎙️</span>
+        <div class="feat-title">Describe a feeling</div>
+        <div class="feat-desc">You don't need to remember exactly. Speak in warmth, stillness, lostness, or tenderness. Memory Echo listens for emotional quality, not facts.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-n">STEP 02</div>
+        <span class="feat-ico">✦</span>
+        <div class="feat-title">Find the echo</div>
+        <div class="feat-desc">The AI surfaces a photograph that holds the same feeling. Not a picture of the memory — a picture that carries its emotional weight.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-n">STEP 03</div>
+        <span class="feat-ico">🏺</span>
+        <div class="feat-title">Keep the capsule</div>
+        <div class="feat-desc">Save echoes to your personal archive. Build a diary of feelings over time — or seal them into a time capsule for the future.</div>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="bottom">
+      <div class="btm-pal">
+        <div class="bsw" style="background:#F9F5EF;border-color:rgba(255,255,255,.18)"></div>
+        <div class="bsw" style="background:#EDE3D5;border-color:rgba(255,255,255,.14)"></div>
+        <div class="bsw" style="background:#B8845A"></div>
+        <div class="bsw" style="background:#D4A47A"></div>
+        <div class="bsw" style="background:rgba(212,164,122,.4)"></div>
+        <div class="bsw" style="background:rgba(138,171,184,.4)"></div>
+        <div class="bsw" style="background:rgba(168,152,192,.4)"></div>
+        <div class="bsw" style="background:rgba(142,184,154,.4)"></div>
+        <span class="btm-lbl">Color System</span>
+      </div>
+      <div class="btm-right">
+        <div class="btm-wm">memory <span>echo</span></div>
+        <div class="btm-ver">Reflective AI Memory · Design Portfolio 2025</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
